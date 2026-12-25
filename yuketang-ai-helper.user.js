@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         雨课堂 AI 学习空间通用助手
 // @namespace    https://github.com/cococelecece-pixel/yuketang-ai-helper
-// @version      3.3.8
+// @version      3.3.9
 // @description  雨课堂 AI 学习空间通用助手｜自动识别课程名、连播、资料一键搜集（讲义 PDF 抽字 + 题库）、一课一隔离本地知识库辅助答题
 // @author       cococelecece-pixel (based on Niuwh/yuketang-jiaoben by 风之子)
 // @license      GPL-3.0-or-later
@@ -118,8 +118,8 @@
   const host = document.createElement('div');
   host.style.cssText='position:fixed;bottom:18px;right:18px;z-index:2147483600;max-width:calc(100vw - 36px)';
   const shadow=host.attachShadow({mode:'closed'});
-  shadow.innerHTML='<style>*{box-sizing:border-box}section{background:white;color:#223c52;width:392px;max-width:100%;font:14px/1.55 system-ui,sans-serif;border-radius:14px;overflow:hidden;box-shadow:0 6px 32px #142b4c33;border:1px solid #dbe7ed}header{background:#15476a;color:white;display:flex;align-items:center;justify-content:space-between;padding:9px 13px;font-weight:600;cursor:grab;user-select:none;touch-action:none}header.dragging{cursor:grabbing}small{font-size:11px;opacity:.84}button{font:inherit;border:none;cursor:pointer;padding:5px 9px;border-radius:7px;color:#174762;background:#e8f1f7;font-size:12.5px}button:disabled{opacity:.6;cursor:default}header button{background:transparent;color:white;font-size:18px;padding:0 6px}#start,#runCollect,#kbImport{background:#146e89;color:white}#collectBtn{background:#e3f3ec;color:#145c43}#kbBtn{background:#ebe8fa;color:#3d2e82}#kbClear{background:#fdecec;color:#9f2a2a}main{padding:12px;max-height:76vh;overflow:auto}footer{display:flex;gap:5px;justify-content:space-between;flex-wrap:wrap}label{display:block;margin:8px 0}input:not([type=checkbox]),select,textarea{border:1px solid #b2c9d7;border-radius:5px;padding:6px;max-width:100%;font:inherit}input[type=password],textarea{width:100%}textarea{resize:vertical;min-height:54px;font-size:12px}p{margin:5px 0 10px;font-size:12px;color:#537087}output{white-space:pre-wrap;display:block;overflow-wrap:anywhere;padding:10px;background:#f1f7fc;margin-bottom:10px;border-radius:7px;font-size:13px;line-height:1.6;max-height:48vh;overflow-y:auto}.sub-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.mode-tip{font-size:11.5px;color:#627d91;margin:0 0 8px;line-height:1.45}.kb-meta{font-size:12px;color:#27475e;background:#f3f7fb;border:1px solid #d9e6f0;border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.6;white-space:pre-line}.kb-notice{font-size:12.5px;color:#145c43;background:#eaf7f1;border:1px solid #b8e3cf;border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.55;white-space:pre-wrap}.kb-notice.warn{color:#8a4b08;background:#fff8eb;border-color:#f3d49b}.kb-drop{border:1.5px dashed #8eb2c9;border-radius:10px;padding:14px 12px;text-align:center;background:#f8fbfe;cursor:pointer;transition:background .15s,border-color .15s}.kb-drop:hover,.kb-drop.dragover{background:#eaf4fb;border-color:#146e89}.kb-drop strong{display:block;font-size:13px;color:#15476a;margin-bottom:3px}.kb-drop span{display:block;font-size:11.5px;color:#537087}</style>' +
-    '<section><header title="按住标题栏可拖动，双击恢复右下角"><span id="courseTitle">雨课堂助手</span> <small>v3.3.8</small><button id="fold" aria-label="收起或展开">−</button></header>' +
+  shadow.innerHTML='<style>*{box-sizing:border-box}section{background:white;color:#223c52;width:392px;max-width:100%;font:14px/1.55 system-ui,sans-serif;border-radius:14px;overflow:hidden;box-shadow:0 6px 32px #142b4c33;border:1px solid #dbe7ed}header{background:#15476a;color:white;display:flex;align-items:center;justify-content:space-between;padding:9px 13px;font-weight:600;cursor:grab;user-select:none;touch-action:none}header.dragging{cursor:grabbing}small{font-size:11px;opacity:.84}button{font:inherit;border:none;cursor:pointer;padding:5px 9px;border-radius:7px;color:#174762;background:#e8f1f7;font-size:12.5px}button:disabled{opacity:.6;cursor:default}header button{background:transparent;color:white;font-size:18px;padding:0 6px}.hdr-right{display:flex;align-items:center;gap:6px;flex-shrink:0}#starLink{text-decoration:none;font-size:13px;line-height:1;opacity:.92;transition:transform .15s}#starLink:hover{opacity:1;transform:scale(1.15)}#start,#runCollect,#kbImport{background:#146e89;color:white}#collectBtn{background:#e3f3ec;color:#145c43}#kbBtn{background:#ebe8fa;color:#3d2e82}#kbClear{background:#fdecec;color:#9f2a2a}main{padding:12px;max-height:76vh;overflow:auto}footer{display:flex;gap:5px;justify-content:space-between;flex-wrap:wrap}label{display:block;margin:8px 0}input:not([type=checkbox]),select,textarea{border:1px solid #b2c9d7;border-radius:5px;padding:6px;max-width:100%;font:inherit}input[type=password],textarea{width:100%}textarea{resize:vertical;min-height:54px;font-size:12px}p{margin:5px 0 10px;font-size:12px;color:#537087}output{white-space:pre-wrap;display:block;overflow-wrap:anywhere;padding:10px;background:#f1f7fc;margin-bottom:10px;border-radius:7px;font-size:13px;line-height:1.6;max-height:48vh;overflow-y:auto}.sub-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.mode-tip{font-size:11.5px;color:#627d91;margin:0 0 8px;line-height:1.45}.kb-meta{font-size:12px;color:#27475e;background:#f3f7fb;border:1px solid #d9e6f0;border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.6;white-space:pre-line}.kb-notice{font-size:12.5px;color:#145c43;background:#eaf7f1;border:1px solid #b8e3cf;border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.55;white-space:pre-wrap}.kb-notice.warn{color:#8a4b08;background:#fff8eb;border-color:#f3d49b}.kb-drop{border:1.5px dashed #8eb2c9;border-radius:10px;padding:14px 12px;text-align:center;background:#f8fbfe;cursor:pointer;transition:background .15s,border-color .15s}.kb-drop:hover,.kb-drop.dragover{background:#eaf4fb;border-color:#146e89}.kb-drop strong{display:block;font-size:13px;color:#15476a;margin-bottom:3px}.kb-drop span{display:block;font-size:11.5px;color:#537087}</style>' +
+    '<section><header title="按住标题栏可拖动，双击恢复右下角"><span id="courseTitle">雨课堂助手</span><span class="hdr-right"><small>v3.3.9</small><a id="starLink" href="https://github.com/cococelecece-pixel/yuketang-ai-helper" target="_blank" rel="noopener noreferrer" title="好用欢迎点个 Star / 查看更新">⭐</a><button id="fold" aria-label="收起或展开">−</button></span></header>' +
     '<main><output aria-live="polite">等待手动开始</output><p id="state"></p><div id="settings" hidden>' +
     '<label>DeepSeek API Key<input id="key" type="password" autocomplete="off"></label>' +
     '<label>答题模型 <select id="workModel"><option value="deepseek-flash">deepseek-flash（快、省钱）</option><option value="deepseek-v4-pro">deepseek-v4-pro（更聪明）</option></select></label>' +
@@ -217,7 +217,7 @@
       drag=null;
     };
     headerEl.addEventListener('pointerdown',e=>{
-      if(e.button!==0 || e.target.closest('button'))return;
+      if(e.button!==0 || e.target.closest('button,a'))return;
       const rect=host.getBoundingClientRect();
       drag={pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,origLeft:rect.left,origTop:rect.top,moved:false,lastPos:null};
       headerEl.classList.add('dragging');
@@ -235,7 +235,7 @@
     headerEl.addEventListener('pointerup',endDrag);
     headerEl.addEventListener('pointercancel',endDrag);
     headerEl.addEventListener('dblclick',e=>{
-      if(e.target.closest('button'))return;
+      if(e.target.closest('button,a'))return;
       resetPanelPos();
     });
   })();
@@ -3313,6 +3313,10 @@ body.hide-ans .btn-reveal{display:inline-block}
         summary.push(`🧠 已自动存入本课知识库（班级 ${course.cid}，一课一隔离）：讲义 ${rec.handoutDocs.length} 篇（${rec.handoutChunks.length} 段）· 原题 ${rec.questions.length} 题${mdTip}`);
       } else if (saveKB && needExercises && !needHandouts && !exportMd) {
         summary.push('ℹ️ 未勾选「纯文本版 .md」，加密原题无法直接入库；勾选后再搜集即可存入本课知识库。');
+      }
+      if (!GM_getValue('starPrompted', false)) {
+        GM_setValue('starPrompted', true);
+        summary.push('⭐ 如果这个工具帮到了你，欢迎点标题栏 ⭐ 去 GitHub 支持一下~');
       }
       panel.log(summary.join('\n'));
     }
