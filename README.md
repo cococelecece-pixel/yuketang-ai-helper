@@ -33,23 +33,52 @@
 
 ---
 
-## 安装方法
+## 零基础安装与使用教程（傻瓜版）
 
-1. 在 Chrome / Edge / Firefox 浏览器中安装 [Tampermonkey（篡改猴）](https://www.tampermonkey.net/) 扩展；
-2. 任选以下一种方式一键安装脚本（**推荐方式一**，国内访问更稳且支持自动更新）：
-   - 👉 **方式一（Greasy Fork 推荐）**：[在 Greasy Fork 安装雨课堂 AI 学习空间通用助手](https://greasyfork.org/zh-CN/scripts/612845)
-   - 👉 **方式二（GitHub 直链）**：[点击安装 yuketang-ai-helper.user.js](https://raw.githubusercontent.com/cococelecece-pixel/yuketang-ai-helper/main/yuketang-ai-helper.user.js)
-3. 打开任意雨课堂 AI 学习空间课程页面（`https://www.yuketang.cn/ai-workspace/lms-graph/...`），右下角即会出现浮窗。
+> 不会装？把下面这两行直接复制发给 **DeepSeek / 豆包 / Kimi / ChatGPT**，让 AI 一步步带你装：
+> ```text
+> 请读一下这个页面里的安装教程，一步一步手把手教我装好这个雨课堂脚本（每次只说一步，我做好了再说下一步）：
+> https://greasyfork.org/zh-CN/scripts/612845
+> ```
 
----
+### 第 1 步：给浏览器装「篡改猴（Tampermonkey）」扩展
+1. 推荐使用电脑版 **Edge** 或 **Chrome** 浏览器：
+   - **Edge 用户**（国内无需梯子，最省心）：打开 [Edge 加载项商店](https://microsoftedge.microsoft.com/addons/) → 搜索 **Tampermonkey** → 点「获取」安装；
+   - **Chrome 用户**：打开 [Chrome 应用商店](https://chromewebstore.google.com/) 搜索 **Tampermonkey** 安装，或到 [tampermonkey.net](https://www.tampermonkey.net/) 下载安装包；
+   - **Firefox / Safari 等**：在对应扩展商店安装 Tampermonkey（或 Userscripts）。
+2. **关键一步（Chrome / Edge 新版必看，否则脚本不生效！）**：
+   - 地址栏打开扩展管理页（Chrome 输入 `chrome://extensions`，Edge 输入 `edge://extensions`）；
+   - 先打开页面上的 **「开发者模式」** 开关；
+   - 再点 **Tampermonkey** 卡片上的 **「详细信息」**，往下翻找到 **「允许运行用户脚本（Allow User Scripts）」** 并打开开关（若没有这一项，只要开启了开发者模式即可）。
 
-## 快速上手
+### 第 2 步：一键安装本脚本
+任选以下一种方式点击安装（**推荐方式一**，国内打开最稳、支持自动更新）：
+- 👉 **方式一（Greasy Fork 推荐）**：打开 [Greasy Fork 脚本页](https://greasyfork.org/zh-CN/scripts/612845) → 点击绿色 **「安装此脚本」** → 在弹出的篡改猴页面再点一次 **「安装」**；
+- 👉 **方式二（GitHub 直链）**：[点击安装 yuketang-ai-helper.user.js](https://raw.githubusercontent.com/cococelecece-pixel/yuketang-ai-helper/main/yuketang-ai-helper.user.js)。
 
-1. **设置**：点浮窗底部 **「设置」**，填入你的 [DeepSeek API Key](https://platform.deepseek.com/)（仅存储在你本地浏览器的油猴存储中，不会上传到任何第三方服务器），选择模型（推荐 `deepseek-flash` + 低思考 `low`）并保存；
-2. **搜集资料 / 建立知识库**：
-   - 点 **「搜集资料」** 可一键打包全课讲义 ZIP 并导出题库，同时自动存入当前课程知识库；
-   - 如果本地已有讲义 `.zip` / `.pdf` / `.docx` / `.md` / `.txt`，可直接点 **「知识库」** 拖入导入；
-3. **开始学习 / 辅助解析**：在视频或作业页点 **「开始」**，随时可点 **「停止」** 中止。
+### 第 3 步：打开雨课堂确认浮窗出现（这些功能不用填密钥就能用！）
+1. 登录雨课堂，进入任意一门课的 **AI 学习空间** 页面（网址以 `https://www.yuketang.cn/ai-workspace/lms-graph/` 开头）；
+2. 刷新页面，右下角出现深色 **「雨课堂助手」浮窗** 即安装成功（按住顶部标题栏可自由拖动，双击恢复右下角）；
+3. **免 API Key 即可免费使用**：
+   - 点 **「开始」**：自动静音倍速连播视频（支持后台切标签不暂停）；
+   - 点 **「搜集资料」**：一键打包全课讲义 ZIP（自带 `00_全套讲义纯文本.md`），以及导出 **网页刷题版题库（`.html`）**（免 AI、离线刷题、筛选错题与隐藏答案）；
+   - 点 **「知识库」**：拖入本课讲义 `.pdf` / `.docx` / `.md` / `.zip` 建立本地索引。
+
+### 第 4 步（可选）：配置 DeepSeek API Key 开启 AI 辅助答题解析
+如果你需要 **AI 辅助解析题目 / 导出纯文本版 `.md` 题库 / AI 自动讨论**：
+1. 打开 [DeepSeek 开放平台](https://platform.deepseek.com/) 注册登录；
+2. 左侧点 **「充值」** 充少量余额（配合本地知识库 + `deepseek-flash`，约 ¥0.3～¥1 可刷百题，充 5～10 元足够用一学期）；
+3. 左侧点 **「API keys」** → **「创建 API key」** → 立即复制生成的 `sk-...` 密钥（只显示一次）；
+4. 回到雨课堂浮窗点 **「设置」** → 粘贴到 **DeepSeek API Key** 输入框 → 答题模型选 `deepseek-flash`、答题思考选 `low`、作业模式保持默认「辅助解析」 → 点 **「保存设置」**；
+5. 切回作业页点 **「开始」**，浮窗会自动解析当前题目并置顶参考答案，人工核对提交后切到下一题会自动继续解析（随时可点 **「停止」**）。
+
+### 常见问题排查
+- **右下角没出现浮窗？**
+  1. 检查网址是否以 `https://www.yuketang.cn/ai-workspace/lms-graph/` 开头（旧版雨课堂页面暂不匹配）；
+  2. 点击浏览器右上角篡改猴图标，确认脚本开关已打开；
+  3. 回到第 1 步，确认扩展管理页已开启 **「开发者模式」** 和 **「允许运行用户脚本」**，然后重新刷新雨课堂页面。
+- **提示「请先设置密钥」或请求报错？**
+  确认已在浮窗「设置」中粘贴完整的 `sk-` 开头 DeepSeek API Key 且账户内有余额；如仅看视频或导出讲义/网页刷题版题库，可在「设置」中把作业模式改为「关闭」或直接使用「搜集资料」。
 
 ---
 
