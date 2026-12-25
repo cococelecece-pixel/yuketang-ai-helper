@@ -2,8 +2,8 @@
 
 面向雨课堂新版 AI 学习空间（`https://www.yuketang.cn/ai-workspace/lms-graph/*`）的开源油猴（Tampermonkey）学习辅助脚本，支持**多课程自动适配、课程讲义与题库一键搜集、一课一隔离本地知识库检索、视频静音倍速连播与 AI 辅助解析**。
 
-> 本项目基于 [Niuwh/yuketang-jiaoben](https://github.com/Niuwh/yuketang-jiaoben)（v3.1.3，GPL-3.0）二次开发与深度扩展，遵循 **GPL-3.0** 开源协议发布。
-> 如果这个脚本帮到了你的学习与复习，欢迎点个 **⭐ Star** 支持一下！
+> 本项目开源地址：**[github.com/cococelecece-pixel/yuketang-ai-helper](https://github.com/cococelecece-pixel/yuketang-ai-helper)**（基于 [Niuwh/yuketang-jiaoben](https://github.com/Niuwh/yuketang-jiaoben) v3.1.3 二次开发与深度扩展，遵循 **GPL-3.0** 开源协议）。
+> 如果这个脚本帮到了你的学习与复习，欢迎去 GitHub 点个 **[⭐ Star](https://github.com/cococelecece-pixel/yuketang-ai-helper)** 支持一下！有问题或建议也可以在 [Issues](https://github.com/cococelecece-pixel/yuketang-ai-helper/issues) 反馈。
 
 ---
 
