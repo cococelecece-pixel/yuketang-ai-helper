@@ -24,8 +24,6 @@
 // @connect      *.xuetangx.com
 // @connect      *.xuetangonline.com
 // @connect      *
-// @updateURL    https://raw.githubusercontent.com/cococelecece-pixel/yuketang-ai-helper/main/yuketang-ai-helper.user.js
-// @downloadURL  https://raw.githubusercontent.com/cococelecece-pixel/yuketang-ai-helper/main/yuketang-ai-helper.user.js
 // ==/UserScript==
 // Based on Niuwh/yuketang-jiaoben v3.1.3 (GPL-3.0), extended for multi-course Yuketang AI learning spaces.
 (() => {
