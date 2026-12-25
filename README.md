@@ -36,8 +36,9 @@
 ## 安装方法
 
 1. 在 Chrome / Edge / Firefox 浏览器中安装 [Tampermonkey（篡改猴）](https://www.tampermonkey.net/) 扩展；
-2. 点击下方链接一键安装脚本：
-   - 👉 **[点击安装 yuketang-ai-helper.user.js](https://raw.githubusercontent.com/cococelecece-pixel/yuketang-ai-helper/main/yuketang-ai-helper.user.js)**
+2. 任选以下一种方式一键安装脚本（**推荐方式一**，国内访问更稳且支持自动更新）：
+   - 👉 **方式一（Greasy Fork 推荐）**：[在 Greasy Fork 安装雨课堂 AI 学习空间通用助手](https://greasyfork.org/zh-CN/scripts/612845)
+   - 👉 **方式二（GitHub 直链）**：[点击安装 yuketang-ai-helper.user.js](https://raw.githubusercontent.com/cococelecece-pixel/yuketang-ai-helper/main/yuketang-ai-helper.user.js)
 3. 打开任意雨课堂 AI 学习空间课程页面（`https://www.yuketang.cn/ai-workspace/lms-graph/...`），右下角即会出现浮窗。
 
 ---
